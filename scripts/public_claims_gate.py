@@ -114,6 +114,40 @@ _OCI_ACCEPT = (
     "application/vnd.docker.distribution.manifest.v2+json"
 )
 
+# Public-face discipline rules: block internal process narration, triage tags,
+# local paths, session/tracker IDs, and amateur placeholders in public PRs/commits/docs.
+_PUBLIC_TEXT_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("internal_audit_narration", re.compile(r"\b(?:adversarial\s+)?truth[- ]audit\b|\bcaught in the wild\b", re.I)),
+    ("internal_priority_tag", re.compile(r"\bP[012]\s*(?:\u2014|--|-|:|\band\b\s*P[012])")),
+    ("internal_handoff_jargon", re.compile(r"\bthe handoff\b|\bhandoff (?:doc(?:ument)?|file)\b|\bworld\s+[ab]\b", re.I)),
+    ("internal_tracker_or_session_id", re.compile(r"\b(?:td-[0-9a-f]{6}|sess_[0-9a-f]{8,})\b")),
+    ("local_home_or_volume_path", re.compile(r"(?:/Users/[A-Za-z0-9_.-]+|/home/[A-Za-z0-9_.-]+|/Volumes/[A-Za-z0-9_.-]+)")),
+    ("tailnet_hostname", re.compile(r"(?<![A-Za-z0-9.-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+ts\.net\b", re.I)),
+    ("placeholder_slop", re.compile(r"\b(?:TODO:\s*fill\s+in|TBD\s+before\s+merge|Lorem\s+ipsum)\b", re.I)),
+)
+
+
+def check_public_text_discipline(text: str, source: str) -> list[ClaimFinding]:
+    """Fail closed when public PR titles, bodies, or commits leak internal process or slop."""
+    findings: list[ClaimFinding] = []
+    if not text:
+        return findings
+    clean = _strip_ignored_lines(text)
+    for rule_name, pat in _PUBLIC_TEXT_RULES:
+        for m in pat.finditer(clean):
+            findings.append(
+                ClaimFinding(
+                    "public_text",
+                    m.group(0),
+                    source,
+                    False,
+                    "P0",
+                    rule_name.upper(),
+                    f"Public text must state objective technical facts; remove internal/unprofessional phrase ({rule_name})",
+                )
+            )
+    return findings
+
 
 @dataclass(frozen=True)
 class HttpResult:
@@ -745,7 +779,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--site-url", default="", help="Optional live website URL to fetch and audit")
     parser.add_argument("--version", default="", help="Expected live release version (e.g. 1.0.0 or v1.0.0)")
     parser.add_argument("--hf-catalog", dest="hf_catalogs", action="append", type=Path, default=[], help="Extra JSON catalog(s) with curated HF model slugs")
-    parser.add_argument("--offline", action="store_true", help="Check relative links, SECURITY.md, and Dockerfile args only (no HTTP requests)")
+    parser.add_argument("--pr-title", default="", help="Optional public PR title to check for internal process leaks / slop")
+    parser.add_argument("--pr-body-file", type=Path, default=None, help="Optional PR body markdown file to check for internal process leaks / slop")
+    parser.add_argument("--commit-range", default="", help="Optional git commit range (e.g. origin/main..HEAD) to check commit messages")
+    parser.add_argument("--offline", action="store_true", help="Check relative links, SECURITY.md, Dockerfile args, and public text only (no HTTP requests)")
     parser.add_argument("--timeout", type=float, default=15.0, help="Per-request HTTP timeout in seconds")
     parser.add_argument("--json", action="store_true", help="Emit structured JSON report")
     args = parser.parse_args(argv)
@@ -764,6 +801,31 @@ def main(argv: list[str] | None = None) -> int:
         check_network=not args.offline,
         timeout=args.timeout,
     )
+    if args.pr_title:
+        findings.extend(check_public_text_discipline(args.pr_title, "pr:title"))
+    if args.pr_body_file is not None:
+        if not args.pr_body_file.is_file():
+            print(f"ERROR: PR body file not found: {args.pr_body_file}", file=sys.stderr)
+            return 2
+        findings.extend(
+            check_public_text_discipline(args.pr_body_file.read_text(encoding="utf-8", errors="replace"), str(args.pr_body_file))
+        )
+    if args.commit_range:
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "log", "--format=%H%x1f%B%x1e", args.commit_range],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if proc.returncode != 0:
+            print(f"ERROR: git log failed for range {args.commit_range}: {proc.stderr.strip()}", file=sys.stderr)
+            return 2
+        for rec in proc.stdout.split("\x1e"):
+            rec = rec.strip()
+            if not rec or "\x1f" not in rec:
+                continue
+            sha, msg = rec.split("\x1f", 1)
+            findings.extend(check_public_text_discipline(msg, f"commit:{sha[:8]}"))
     failed = [f for f in findings if not f.ok]
     warns = [f for f in findings if f.ok and f.severity == "WARN"]
 

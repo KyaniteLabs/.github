@@ -64,6 +64,10 @@ jobs:
           SITE_URL: ${{ inputs.site_url }}
           EXPECTED_VERSION: ${{ inputs.version }}
           OFFLINE: ${{ inputs.offline }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           args=(--repo .)
@@ -75,5 +79,18 @@ jobs:
           fi
           if [[ "$OFFLINE" == "true" ]]; then
             args+=(--offline)
+          fi
+          if [[ -n "$PR_TITLE" ]]; then
+            args+=(--pr-title "$PR_TITLE")
+          fi
+          if [[ -n "$PR_BODY" ]]; then
+            printf '%s\n' "$PR_BODY" > /tmp/pr-body.md
+            args+=(--pr-body-file /tmp/pr-body.md)
+          fi
+          if [[ -n "$BASE_SHA" && -n "$HEAD_SHA" ]]; then
+            git fetch --no-tags --depth=50 origin "$BASE_SHA" "$HEAD_SHA" 2>/dev/null || true
+            if git rev-parse --verify "${BASE_SHA}^{commit}" >/dev/null 2>&1; then
+              args+=(--commit-range "${BASE_SHA}..${HEAD_SHA}")
+            fi
           fi
           python3 .org-gate/scripts/public_claims_gate.py "${args[@]}"
