@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" width="920" height="286" role="img" aria-labelledby="pt-t pt-d">
+  <title id="pt-t">Measured Hardware &amp; Engineering Telemetry</title>
+  <desc id="pt-d">Verified December 2026 metrics: SandRunes 93.7% DRAM roof on Apple M1 Pro, Delegation Bench 92.8% certified walk-away floors across 965 trials, 2.29x prefill and 2.00x decode speedups, 27B 1-bit LLM at 15.5 tok/s on 16 GB MacBook Pro Linux, 8,503 commits, 102 merged upstream PRs, and 25,721 Vulkan ops with 17/17 Z3 proofs.</desc>
+  <defs>
+    <linearGradient id="ptBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070B"/>
+      <stop offset="100%" stop-color="#07131B"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#087DCC"/><stop offset="100%" stop-color="#00FFE6"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F8F6B"/><stop offset="100%" stop-color="#7EDBA5"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B47B0A"/><stop offset="100%" stop-color="#FFD11A"/>
+    </linearGradient>
+    <clipPath id="ptClip"><rect x="1" y="1" width="918" height="284" rx="8"/></clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: "Plus Jakarta Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .display { font-family: "Chakra Petch", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+    @keyframes pulseBar {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.16); }
+    }
+    @keyframes scanRail {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -120; }
+    }
+    .b { animation: pulseBar 4s ease-in-out infinite; }
+    .b2 { animation-delay: 0.7s; }
+    .b3 { animation-delay: 1.4s; }
+    .b4 { animation-delay: 2.1s; }
+    .b5 { animation-delay: 2.8s; }
+    .rail { stroke-dasharray: 10 8; animation: scanRail 4s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .b, .rail { animation: none !important; filter: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#ptClip)">
+    <rect x="0" y="0" width="920" height="286" fill="url(#ptBg)"/>
+
+    <!-- Canonical kyanite-voronoi-proof.svg lines (subtle mineral backing) -->
+    <g transform="scale(0.4235, 0.395)" fill="none" stroke-linecap="square">
+      <path d="M0 96 214 0h384l268 116 412-72 300 156 594-94" stroke="#58D4DF" stroke-opacity="0.14" stroke-width="2"/>
+      <path d="M0 330 296 210l318 84 252-178 412 244 300-160 594 214" stroke="#E7C45C" stroke-opacity="0.10" stroke-width="2"/>
+      <path d="M0 610 328 474l286 132 362-158 302 186 380-110 514 152" stroke="#E34F7C" stroke-opacity="0.08" stroke-width="2"/>
+    </g>
+
+    <!-- Header bar + 4-segment Kyanite micro-spectrum -->
+    <rect x="0" y="0" width="920" height="38" fill="#07131B"/>
+    <line x1="0" y1="38" x2="920" y2="38" stroke="#293941" stroke-width="1"/>
+    <rect x="26" y="18" width="22" height="2" fill="#00FFE6"/>
+    <text x="58" y="23" class="mono" font-size="11" font-weight="700" fill="#00FFE6" letter-spacing="1.2">MEASURED RECEIPTS</text>
+    <text x="206" y="23" class="mono" font-size="10.5" fill="#A8B8C5">REAL SILICON · REAL TRIALS · ZERO SYNTHETIC STATS</text>
+    <text x="894" y="23" text-anchor="end" class="mono" font-size="10.5" fill="#FFD11A">DEC 2026</text>
+
+    <!-- LEFT: On-Silicon Benchmark Bars (exact restrained Kyanite cyan/green/amber hierarchy) -->
+    <text x="26" y="64" class="mono" font-size="10" font-weight="700" fill="#A8B8C5" letter-spacing="1.1">HARDWARE &amp; EVAL BENCHMARKS</text>
+
+    <text x="26" y="88" class="sans" font-size="12.5" font-weight="600" fill="#F3F8FF">SandRunes DRAM Roof (Apple M1 Pro 0x6f)</text>
+    <text x="496" y="88" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#00FFE6">93.7%</text>
+    <rect x="26" y="96" width="470" height="9" rx="4.5" fill="#0E1E2A"/>
+    <rect class="b" x="26" y="96" width="440" height="9" rx="4.5" fill="url(#gCyan)"/>
+
+    <text x="26" y="128" class="sans" font-size="12.5" font-weight="600" fill="#F3F8FF">Delegation Bench Walk-Away Floor (6/6 Green)</text>
+    <text x="496" y="128" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#7EDBA5">92.8%</text>
+    <rect x="26" y="136" width="470" height="9" rx="4.5" fill="#0E1E2A"/>
+    <rect class="b b2" x="26" y="136" width="436" height="9" rx="4.5" fill="url(#gGreen)"/>
+
+    <text x="26" y="168" class="sans" font-size="12.5" font-weight="600" fill="#F3F8FF">SandRunes Prefill vs Stock (Qwen3.5-4B Q6_K)</text>
+    <text x="496" y="168" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#00FFE6">2.29× (343.6 t/s)</text>
+    <rect x="26" y="176" width="470" height="9" rx="4.5" fill="#0E1E2A"/>
+    <rect class="b b3" x="26" y="176" width="414" height="9" rx="4.5" fill="url(#gCyan)"/>
+
+    <text x="26" y="208" class="sans" font-size="12.5" font-weight="600" fill="#F3F8FF">SandRunes Decode vs Stock (Qwen3.5-4B Q8_0)</text>
+    <text x="496" y="208" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#FFD11A">2.00× (25.56 t/s)</text>
+    <rect x="26" y="216" width="470" height="9" rx="4.5" fill="#0E1E2A"/>
+    <rect class="b b4" x="26" y="216" width="372" height="9" rx="4.5" fill="url(#gAmber)"/>
+
+    <text x="26" y="248" class="sans" font-size="12.5" font-weight="600" fill="#F3F8FF">27B 1-Bit LLM on 16 GB MacBook Pro (Linux)</text>
+    <text x="496" y="248" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#7EDBA5">15.5 t/s · 0 bounce</text>
+    <rect x="26" y="256" width="470" height="9" rx="4.5" fill="#0E1E2A"/>
+    <rect class="b b5" x="26" y="256" width="350" height="9" rx="4.5" fill="url(#gGreen)"/>
+
+    <line x1="520" y1="50" x2="520" y2="270" stroke="#293941" stroke-width="1"/>
+
+    <!-- RIGHT: 2x2 Proof Tiles (canonical #07131B + #293941 + 2px top cyan/amber rule from portfolio.css) -->
+    <text x="540" y="64" class="mono" font-size="10" font-weight="700" fill="#A8B8C5" letter-spacing="1.1">2026 SHIPPING &amp; VERIFICATION</text>
+
+    <rect x="540" y="76" width="170" height="86" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="540" y="76" width="170" height="2" fill="#00FFE6"/>
+    <text x="554" y="112" class="display" font-size="26" font-weight="700" fill="#F3F8FF">8,503</text>
+    <text x="554" y="132" class="sans" font-size="12" font-weight="600" fill="#00FFE6">Commits in 2026</text>
+    <text x="554" y="149" class="mono" font-size="10" fill="#A8B8C5">2,758 PRs · 69 repos</text>
+
+    <rect x="724" y="76" width="170" height="86" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="724" y="76" width="170" height="2" fill="#7EDBA5"/>
+    <text x="738" y="112" class="display" font-size="26" font-weight="700" fill="#F3F8FF">102</text>
+    <text x="738" y="132" class="sans" font-size="12" font-weight="600" fill="#7EDBA5">Merged Upstream PRs</text>
+    <text x="738" y="149" class="mono" font-size="10" fill="#A8B8C5">Hermes · OMX · Resonant</text>
+
+    <rect x="540" y="176" width="170" height="88" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="540" y="176" width="170" height="2" fill="#FFD11A"/>
+    <text x="554" y="212" class="display" font-size="26" font-weight="700" fill="#F3F8FF">25,721</text>
+    <text x="554" y="232" class="sans" font-size="12" font-weight="600" fill="#FFD11A">Vulkan Ops Verified</text>
+    <text x="554" y="249" class="mono" font-size="10" fill="#A8B8C5">+ 17/17 Z3 formal proofs</text>
+
+    <rect x="724" y="176" width="170" height="88" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="724" y="176" width="170" height="2" fill="#00FFE6"/>
+    <text x="738" y="212" class="display" font-size="26" font-weight="700" fill="#F3F8FF">965</text>
+    <text x="738" y="232" class="sans" font-size="12" font-weight="600" fill="#00FFE6">Open Bench Trials</text>
+    <text x="738" y="249" class="mono" font-size="10" fill="#A8B8C5">Raw JSONL retained</text>
+
+    <line class="rail" x1="0" y1="284" x2="920" y2="284" stroke="#00FFE6" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="284.5" rx="8" fill="none" stroke="#293941" stroke-width="1.5"/>
+</svg>

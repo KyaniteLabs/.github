@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 264" width="920" height="264" role="img" aria-labelledby="tm-t tm-d">
+  <title id="tm-t">Try KyaniteLabs Tools in 30 Seconds</title>
+  <desc id="tm-d">Animated terminal proof loop with copy-ready installs for Kinocut, SandRunes, TasteCheck, and Epoch.</desc>
+  <defs>
+    <linearGradient id="tmBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05070B"/>
+      <stop offset="100%" stop-color="#07131B"/>
+    </linearGradient>
+    <linearGradient id="spot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00FFE6" stop-opacity="0.13"/>
+      <stop offset="70%" stop-color="#087DCC" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#00FFE6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tmClip"><rect x="1" y="1" width="918" height="262" rx="8"/></clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace; }
+    @keyframes glide {
+      0%, 22% { transform: translateY(0px); }
+      25%, 47% { transform: translateY(51px); }
+      50%, 72% { transform: translateY(102px); }
+      75%, 97% { transform: translateY(153px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .spotlight { animation: glide 10s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    .cur { animation: blink 1s step-end infinite; }
+    @media (prefers-reduced-motion: reduce) { .spotlight, .cur { animation: none !important; } }
+  </style>
+
+  <g clip-path="url(#tmClip)">
+    <rect x="0" y="0" width="920" height="264" fill="url(#tmBg)"/>
+    <rect x="0" y="0" width="920" height="34" fill="#091520"/>
+    <line x1="0" y1="34" x2="920" y2="34" stroke="#293941" stroke-width="1"/>
+    <circle cx="22" cy="17" r="4.5" fill="#FF1A6E" fill-opacity="0.85"/>
+    <circle cx="38" cy="17" r="4.5" fill="#FFD11A" fill-opacity="0.85"/>
+    <circle cx="54" cy="17" r="4.5" fill="#7EDBA5" fill-opacity="0.85"/>
+    <text x="460" y="21" text-anchor="middle" class="mono" font-size="11" fill="#A8B8C5">simon@kyanite — try-in-30-seconds — zsh</text>
+    <text x="896" y="21" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00FFE6">LOCAL · ZERO LOCK-IN</text>
+
+    <!-- All 4 commands visible immediately on frame 0; animated spotlight cycles across rows -->
+    <g class="spotlight">
+      <rect x="14" y="45" width="892" height="44" rx="6" fill="url(#spot)" stroke="#00FFE6" stroke-opacity="0.22" stroke-width="1"/>
+      <rect x="14" y="45" width="3" height="44" rx="1.5" fill="#00FFE6"/>
+    </g>
+
+    <text x="28" y="64" class="mono" font-size="12.5" font-weight="700" fill="#00FFE6">$</text>
+    <text x="44" y="64" class="mono" font-size="12.5" font-weight="600" fill="#F3F8FF">pip install kinocut &amp;&amp; hermes plugins install kinocut</text>
+    <text x="44" y="82" class="mono" font-size="11.5" fill="#7EDBA5">✓ kinocut v2.5.0 · 210 MCP tools · 180 CLI cmds · local FFmpeg + Video Receipts</text>
+
+    <text x="28" y="115" class="mono" font-size="12.5" font-weight="700" fill="#00FFE6">$</text>
+    <text x="44" y="115" class="mono" font-size="12.5" font-weight="600" fill="#F3F8FF">brew install kyanitelabs/tap/sandrunes &amp;&amp; sandrunes prove</text>
+    <text x="44" y="133" class="mono" font-size="11.5" fill="#FFD11A">✓ 93.7% DRAM roof · 25,721/25,721 Vulkan ops · 17/17 Z3 formal proofs · MIT</text>
+
+    <text x="28" y="166" class="mono" font-size="12.5" font-weight="700" fill="#00FFE6">$</text>
+    <text x="44" y="166" class="mono" font-size="12.5" font-weight="600" fill="#F3F8FF">npx @kyanitelabs/tastecheck audit http://localhost:5173</text>
+    <text x="44" y="184" class="mono" font-size="11.5" fill="#00FFE6">✓ CDP browser harness · 20 craft skills · screenshots + evidence.json · VERDICT: SHIP</text>
+
+    <text x="28" y="217" class="mono" font-size="12.5" font-weight="700" fill="#00FFE6">$</text>
+    <text x="44" y="217" class="mono" font-size="12.5" font-weight="600" fill="#F3F8FF">claude mcp add epoch -- npx @kyanitelabs/epoch</text>
+    <text x="44" y="235" class="mono" font-size="11.5" fill="#C3D4E2">✓ @kyanitelabs/epoch v0.8.0 · PERT + COCOMO II + Monte Carlo + actuals loop</text>
+    <rect class="cur" x="576" y="224" width="8" height="14" rx="1.5" fill="#00FFE6"/>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="262.5" rx="8" fill="none" stroke="#293941" stroke-width="1.5"/>
+</svg>

@@ -7,6 +7,7 @@ Shared defaults for Kyanite Labs org repositories (GitHub + Forgejo).
 | Path | Job |
 | --- | --- |
 | [`profile/README.md`](profile/README.md) | Public GitHub org profile |
+| [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) | Canonical KyaniteLabs GitHub visual design system |
 | `.gitea/workflows/` | Node / Python / Docker CI templates for Forgejo |
 | `.github/workflows/` | Agent-law + org CI on GitHub |
 | `workflow-templates/` | Reusable GitHub workflow templates |
