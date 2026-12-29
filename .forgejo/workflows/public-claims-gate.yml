@@ -1,9 +1,12 @@
 name: Public Claims Gate
 
 # Forgejo port of .github/workflows/public-claims-gate.yml: same inputs, same script, same run step.
-# Differences are runner-side only: the org's Forgejo runner label and container (fj-small + a python image with git
-# and nodejs installed for actions/checkout), the org's Forgejo checkout pin, and bash as the step shell (the runner's
-# default step shell is not deterministic). Called as:
+# Runner-side differences: the org's Forgejo runner label and container (fj-small + a python image with git and nodejs
+# installed for actions/checkout), the org's Forgejo checkout pin, and bash as the step shell (the runner's default step
+# shell is not deterministic). The gate script is not checked out of KyaniteLabs/.github: a Forgejo job token only reads
+# its own repository (other repositories are read as the anonymous Actions user, which has no access where sign-in-to-view
+# is enabled), so the canonical script is fetched from the public GitHub copy at the pinned commit and verified by git
+# blob id before it runs. Called as:
 #   KyaniteLabs/.github/.forgejo/workflows/public-claims-gate.yml@<commit sha>
 
 on:
@@ -66,13 +69,22 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Checkout org public-claims-gate script
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          repository: KyaniteLabs/.github
-          path: .org-gate
-          sparse-checkout: scripts/public_claims_gate.py
-          persist-credentials: false
+      - name: Fetch org public-claims-gate script (pinned commit, integrity-checked)
+        env:
+          GATE_URL: https://raw.githubusercontent.com/KyaniteLabs/.github/2af3807defc60dbcda5a7395d0aef9dc08876c89/scripts/public_claims_gate.py
+          GATE_BLOB: f789b716da13a9fde5aad9dfbe7400fa5f39be1a
+        run: |
+          set -euo pipefail
+          mkdir -p .org-gate/scripts
+          python3 - <<'PY'
+          import os, urllib.request
+          req = urllib.request.Request(os.environ["GATE_URL"], headers={"User-Agent": "kyanite-public-claims-gate/1.0"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              data = r.read()
+          with open(".org-gate/scripts/public_claims_gate.py", "wb") as f:
+              f.write(data)
+          PY
+          test "$(git hash-object .org-gate/scripts/public_claims_gate.py)" = "$GATE_BLOB"
 
       - name: Run public-claims-gate
         env:
