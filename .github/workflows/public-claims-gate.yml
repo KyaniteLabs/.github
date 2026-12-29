@@ -1,0 +1,79 @@
+name: Public Claims Gate
+
+on:
+  workflow_call:
+    inputs:
+      site_url:
+        description: "Optional live site URL to audit (also crawls /llms.txt, /llms-full.txt, .well-known/agent-skills, and same-origin JS bundles)"
+        required: false
+        type: string
+        default: ""
+      version:
+        description: "Optional expected live release version (e.g. 1.0.0)"
+        required: false
+        type: string
+        default: ""
+      offline:
+        description: "Run offline checks only (relative links, SECURITY.md ownership, Dockerfile ARG validation)"
+        required: false
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      site_url:
+        required: false
+        type: string
+        default: ""
+      version:
+        required: false
+        type: string
+        default: ""
+      offline:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  public-claims-gate:
+    name: Public claims & live release doors
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Checkout org public-claims-gate script
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: KyaniteLabs/.github
+          path: .org-gate
+          sparse-checkout: scripts/public_claims_gate.py
+          persist-credentials: false
+
+      - name: Run public-claims-gate
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+          EXPECTED_VERSION: ${{ inputs.version }}
+          OFFLINE: ${{ inputs.offline }}
+        run: |
+          set -euo pipefail
+          args=(--repo .)
+          if [[ -n "$SITE_URL" ]]; then
+            args+=(--site-url "$SITE_URL")
+          fi
+          if [[ -n "$EXPECTED_VERSION" ]]; then
+            args+=(--version "$EXPECTED_VERSION")
+          fi
+          if [[ "$OFFLINE" == "true" ]]; then
+            args+=(--offline)
+          fi
+          python3 .org-gate/scripts/public_claims_gate.py "${args[@]}"
