@@ -281,3 +281,29 @@ claude mcp add epoch -- npx @kyanitelabs/epoch
 - **Founder:** [Simon Gonzalez De Cruz](https://github.com/simongonzalezdc) · [simon@puenteworks.com](mailto:simon@puenteworks.com) · [info@kyanitelabs.tech](mailto:info@kyanitelabs.tech)
 - **Canonical Forge:** [git.kyanitelabs.tech/KyaniteLabs](https://git.kyanitelabs.tech/KyaniteLabs) (public repositories mirror to [github.com/KyaniteLabs](https://github.com/KyaniteLabs))
 - **Lab Notes:** [kyanitelabs.tech/blog](https://kyanitelabs.tech/blog) · **Design System:** [DESIGN-SYSTEM.md](../DESIGN-SYSTEM.md)
+
+## Selected Lab Notes
+
+- [Sandrune: Running a 27B 1-Bit LLM at 15.5 tok/s on a 16 GB MacBook Pro Under Linux](https://kyanitelabs.tech/blog/sandrune-apple-silicon-linux)
+- [One demo, once](https://kyanitelabs.tech/blog/one-demo-once)
+- [The Delegation Card: we asked a $1,400 mini-PC to take our jobs](https://kyanitelabs.tech/blog/the-delegation-card)
+- [The Equalizer Bench: a 3B that can't write FFmpeg, the same 3B shipping video edits](https://kyanitelabs.tech/blog/equalizer-bench-small-models-video)
+- [How I became a forward deployed engineer without a software engineer title](https://kyanitelabs.tech/blog/how-i-became-a-forward-deployed-engineer)
+
+---
+
+<!-- s-plus-geo:start -->
+## Common Questions
+
+### How is KyaniteLabs different from typical AI wrapper repos?
+
+Instead of one-demo-once prompt wrappers, KyaniteLabs ships local-first tools backed by measured benchmarks, formal proofs (`SandRunes` 17/17 Z3 proofs), browser probes (`TasteCheck` SHIP/HOLD evidence), Video Receipts (`Kinocut`), and open raw trial logs (`delegation-bench` 965 trials). Every project is built for developers, founders, and operators who need reproducible software they own.
+
+### When should I use KyaniteLabs vs. PuenteWorks?
+
+Use [KyaniteLabs](https://kyanitelabs.tech) for open-source local AI tools, Hermes Agent plugins, hardware benchmarks, and fixed-price technical setup (`$175`–`$2,500`). Use [PuenteWorks](https://puenteworks.com) when your business needs cleaner client intake, launch workflows, approval rhythms, sovereign on-premise AI, or bilingual English/Spanish operations consulting.
+
+### Where is the community and canonical source hosted?
+
+Canonical development lives on self-hosted Forgejo at [git.kyanitelabs.tech/KyaniteLabs](https://git.kyanitelabs.tech/KyaniteLabs), with public repositories mirrored to [github.com/KyaniteLabs](https://github.com/KyaniteLabs). Issues, pull requests, hardware grants, and sponsorships ([GitHub Sponsors](https://github.com/sponsors/KyaniteLabs) · [Ko-fi](https://ko-fi.com/kyanitelabs)) are welcome; most projects ship under MIT or Apache-2.0 licenses. Coding agents exploring individual repos can read each project's `README.md`, `llms.txt`, or `AGENTS.md`.
+<!-- s-plus-geo:end -->
