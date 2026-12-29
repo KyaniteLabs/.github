@@ -1,0 +1,123 @@
+name: Public Claims Gate
+
+# Forgejo port of .github/workflows/public-claims-gate.yml: same inputs, same script, same run step.
+# Runner-side differences: the org's Forgejo runner label and container (fj-small + a python image with git and nodejs
+# installed for actions/checkout), the org's Forgejo checkout pin, and bash as the step shell (the runner's default step
+# shell is not deterministic). The gate script is not checked out of KyaniteLabs/.github: a Forgejo job token only reads
+# its own repository (other repositories are read as the anonymous Actions user, which has no access where sign-in-to-view
+# is enabled), so the canonical script is fetched from the public GitHub copy at the pinned commit and verified by git
+# blob id before it runs. Called as:
+#   KyaniteLabs/.github/.forgejo/workflows/public-claims-gate.yml@<commit sha>
+
+on:
+  workflow_call:
+    inputs:
+      site_url:
+        description: "Optional live site URL to audit (also crawls /llms.txt, /llms-full.txt, .well-known/agent-skills, and same-origin JS bundles)"
+        required: false
+        type: string
+        default: ""
+      version:
+        description: "Optional expected live release version (e.g. 1.0.0)"
+        required: false
+        type: string
+        default: ""
+      offline:
+        description: "Run offline checks only (relative links, SECURITY.md ownership, Dockerfile ARG validation)"
+        required: false
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      site_url:
+        required: false
+        type: string
+        default: ""
+      version:
+        required: false
+        type: string
+        default: ""
+      offline:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  public-claims-gate:
+    name: Public claims & live release doors
+    timeout-minutes: 10
+    runs-on: fj-small
+    container:
+      image: python@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+    steps:
+      - name: Install checkout runtime
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git nodejs
+
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch org public-claims-gate script (pinned commit, integrity-checked)
+        env:
+          GATE_URL: https://raw.githubusercontent.com/KyaniteLabs/.github/2af3807defc60dbcda5a7395d0aef9dc08876c89/scripts/public_claims_gate.py
+          GATE_BLOB: f789b716da13a9fde5aad9dfbe7400fa5f39be1a
+        run: |
+          set -euo pipefail
+          mkdir -p .org-gate/scripts
+          python3 - <<'PY'
+          import os, urllib.request
+          req = urllib.request.Request(os.environ["GATE_URL"], headers={"User-Agent": "kyanite-public-claims-gate/1.0"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              data = r.read()
+          with open(".org-gate/scripts/public_claims_gate.py", "wb") as f:
+              f.write(data)
+          PY
+          test "$(git hash-object .org-gate/scripts/public_claims_gate.py)" = "$GATE_BLOB"
+
+      - name: Run public-claims-gate
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+          EXPECTED_VERSION: ${{ inputs.version }}
+          OFFLINE: ${{ inputs.offline }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          args=(--repo .)
+          if [[ -n "$SITE_URL" ]]; then
+            args+=(--site-url "$SITE_URL")
+          fi
+          if [[ -n "$EXPECTED_VERSION" ]]; then
+            args+=(--version "$EXPECTED_VERSION")
+          fi
+          if [[ "$OFFLINE" == "true" ]]; then
+            args+=(--offline)
+          fi
+          if [[ -n "$PR_TITLE" ]]; then
+            args+=(--pr-title "$PR_TITLE")
+          fi
+          if [[ -n "$PR_BODY" ]]; then
+            printf '%s\n' "$PR_BODY" > /tmp/pr-body.md
+            args+=(--pr-body-file /tmp/pr-body.md)
+          fi
+          if [[ -n "$BASE_SHA" && -n "$HEAD_SHA" ]]; then
+            git fetch --no-tags --depth=50 origin "$BASE_SHA" "$HEAD_SHA" 2>/dev/null || true
+            if git rev-parse --verify "${BASE_SHA}^{commit}" >/dev/null 2>&1; then
+              args+=(--commit-range "${BASE_SHA}..${HEAD_SHA}")
+            fi
+          fi
+          python3 .org-gate/scripts/public_claims_gate.py "${args[@]}"
