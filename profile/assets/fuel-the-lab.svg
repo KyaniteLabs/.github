@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 236" width="920" height="236" role="img" aria-labelledby="fl-t fl-d">
+  <title id="fl-t">Fuel the Open-Source Lab — Rebuild the Dec 4 Rig</title>
+  <desc id="fl-d">My 96 GB Strix Halo build rig died on December 4. Support KyaniteLabs open-source tools via GitHub Sponsors, Ko-fi tips, hardware grants, or API token credits. Every dollar, box, or credit gets a public receipt.</desc>
+  <defs>
+    <linearGradient id="flBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B060B"/>
+      <stop offset="55%" stop-color="#071018"/>
+      <stop offset="100%" stop-color="#07131B"/>
+    </linearGradient>
+    <radialGradient id="flGlow" cx="10%" cy="18%" r="36%">
+      <stop offset="0%" stop-color="#FF1A6E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#05070B" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="flClip"><rect x="1" y="1" width="918" height="234" rx="8"/></clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: "Plus Jakarta Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .display { font-family: "Chakra Petch", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+    @keyframes beat { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -120; } }
+    .beacon { animation: beat 1.7s ease-in-out infinite; }
+    .rail { stroke-dasharray: 22 14; animation: flow 4.2s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .beacon, .rail { animation: none !important; } }
+  </style>
+
+  <g clip-path="url(#flClip)">
+    <rect x="0" y="0" width="920" height="236" fill="url(#flBg)"/>
+    <rect x="0" y="0" width="920" height="236" fill="url(#flGlow)"/>
+
+    <!-- 4-segment Kyanite micro-spectrum top border -->
+    <rect x="0" y="0" width="230" height="2.5" fill="#FF1A6E"/>
+    <rect x="230" y="0" width="230" height="2.5" fill="#FFD11A"/>
+    <rect x="460" y="0" width="230" height="2.5" fill="#00FFE6"/>
+    <rect x="690" y="0" width="230" height="2.5" fill="#7EDBA5"/>
+
+    <!-- Beacon eyebrow -->
+    <circle class="beacon" cx="35" cy="30" r="4.5" fill="#FF1A6E"/>
+    <text x="49" y="34" class="mono" font-size="11" font-weight="700" fill="#FF6B9D" letter-spacing="1.1">RIG REPLACEMENT DRIVE · PUBLIC RECEIPTS FOR EVERY $1</text>
+    <text x="892" y="34" text-anchor="end" class="mono" font-size="10.5" fill="#FFD11A">MIT / APACHE-2.0 · ZERO PAYWALLS</text>
+
+    <!-- Headline -->
+    <text x="28" y="72" class="display" font-size="24" font-weight="700" fill="#F3F8FF" letter-spacing="-0.3">My 96 GB Strix Halo build rig died on Dec 4. Help rebuild the lab.</text>
+    <text x="28" y="96" class="sans" font-size="13.5" fill="#C3D4E2">It built Kinocut, 7 Hermes plugins, the EVO-X2 Linux fan fix &amp; 965-trial open benchmarks. Every dollar, box, or credit gets a public receipt.</text>
+
+    <!-- 4 Clean Basalt Fuel Cards (canonical #07131B + #293941 + 2px top accent rule) -->
+    <rect x="28" y="114" width="206" height="98" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="28" y="114" width="206" height="2.5" fill="#FF1A6E"/>
+    <text x="42" y="137" class="mono" font-size="10" font-weight="700" fill="#FF6B9D" letter-spacing="0.9">01 · SPONSORS &amp; TIPS</text>
+    <text x="42" y="159" class="display" font-size="15.5" font-weight="700" fill="#F3F8FF">$5–$60/mo · Ko-fi</text>
+    <text x="42" y="179" class="sans" font-size="11.5" fill="#C3D4E2">$15/mo: pick a model I bench.</text>
+    <text x="42" y="197" class="sans" font-size="11.5" fill="#A8B8C5">$10/$25/$50 one-time rig tips.</text>
+
+    <rect x="247" y="114" width="206" height="98" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="247" y="114" width="206" height="2.5" fill="#00FFE6"/>
+    <text x="261" y="137" class="mono" font-size="10" font-weight="700" fill="#00FFE6" letter-spacing="0.9">02 · HARDWARE GRANTS</text>
+    <text x="261" y="159" class="display" font-size="15.5" font-weight="700" fill="#F3F8FF">GPUs · Mini-PCs · Macs</text>
+    <text x="261" y="179" class="sans" font-size="11.5" fill="#C3D4E2">Strix Halo, Apple M, RDNA.</text>
+    <text x="261" y="197" class="sans" font-size="11.5" fill="#A8B8C5">Public SandRunes bench + credit.</text>
+
+    <rect x="466" y="114" width="206" height="98" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="466" y="114" width="206" height="2.5" fill="#FFD11A"/>
+    <text x="480" y="137" class="mono" font-size="10" font-weight="700" fill="#FFD11A" letter-spacing="0.9">03 · TOKENS &amp; COMPUTE</text>
+    <text x="480" y="159" class="display" font-size="15.5" font-weight="700" fill="#F3F8FF">API &amp; Cloud Credits</text>
+    <text x="480" y="179" class="sans" font-size="11.5" fill="#C3D4E2">Fuels Delegation Bench &amp;</text>
+    <text x="480" y="197" class="sans" font-size="11.5" fill="#A8B8C5">Equalizer evals with raw JSONL.</text>
+
+    <rect x="685" y="114" width="207" height="98" rx="8" fill="#07131B" stroke="#293941" stroke-width="1"/>
+    <rect x="685" y="114" width="207" height="2.5" fill="#7EDBA5"/>
+    <text x="699" y="137" class="mono" font-size="10" font-weight="700" fill="#7EDBA5" letter-spacing="0.9">04 · README SPONSOR</text>
+    <text x="699" y="159" class="display" font-size="15.5" font-weight="700" fill="#F3F8FF">Priority + Attribution</text>
+    <text x="699" y="179" class="sans" font-size="11.5" fill="#C3D4E2">$60/mo: priority issues across</text>
+    <text x="699" y="197" class="sans" font-size="11.5" fill="#A8B8C5">all repos + Kinocut README slot.</text>
+
+    <line class="rail" x1="0" y1="234" x2="920" y2="234" stroke="#FF1A6E" stroke-opacity="0.6" stroke-width="2"/>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="234.5" rx="8" fill="none" stroke="#293941" stroke-width="1.5"/>
+</svg>

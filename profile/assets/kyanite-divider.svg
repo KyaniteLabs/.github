@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 14" width="920" height="14" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="kBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00FFE6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F3F8FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00FFE6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes glide {
+      0% { transform: translateX(-140px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(940px); opacity: 0; }
+    }
+    .beam { animation: glide 6s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .beam { animation: none !important; opacity: 0 !important; } }
+  </style>
+  <line x1="0" y1="7" x2="920" y2="7" stroke="#293941" stroke-width="1"/>
+  <!-- Canonical 4-segment Kyanite micro-spectrum centered -->
+  <rect x="412" y="5.75" width="26" height="2.5" fill="#00FFE6"/>
+  <rect x="442" y="5.75" width="20" height="2.5" fill="#FFD11A"/>
+  <rect x="466" y="5.75" width="16" height="2.5" fill="#FF1A6E"/>
+  <rect x="486" y="5.75" width="22" height="2.5" fill="#087DCC"/>
+  <rect class="beam" x="0" y="6" width="120" height="2" rx="1" fill="url(#kBeam)"/>
+</svg>
